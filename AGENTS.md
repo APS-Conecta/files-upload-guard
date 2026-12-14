@@ -22,3 +22,5 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 <!-- aps-agent-rules: end -->
 
 ## This repo
+
+- Gate: every job of `.github/workflows/ci.yml`, `.github/workflows/release.yml` and `.github/workflows/aps-agent-rules.yml`; their steps are the commands.
