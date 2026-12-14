@@ -65,7 +65,7 @@ function refuses(callable $case): bool {
         $case();
         return false;
     } catch (NotPermittedException $error) {
-        return str_contains($error->getMessage(), 'administración');
+        return $error->getMessage() === 'No se pudo preparar la carga. Contacta a la administración.';
     }
 }
 check('new staging in a writable parent', fn () => $guard->isCreatable('files/' . $stage));

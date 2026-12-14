@@ -9,7 +9,7 @@ Protección de cargas para Nextcloud 34: conserva el archivo anterior cuando una
 ## Qué hace
 
 - Permite que Nextcloud prepare una carga WebDAV en un archivo temporal de la carpeta de destino (`<identificador>.ocTransferId<número>.part`) cuando esa carpeta admite la creación, en lugar de escribir directamente sobre el archivo anterior.
-- Rechaza la carga con el mensaje «No se pudo preparar la carga. Contacte a la administración.» cuando la carpeta no admite la creación del archivo temporal o cuando ese archivo ya existe.
+- Rechaza la carga con el mensaje «No se pudo preparar la carga. Contacta a la administración.» cuando la carpeta no admite la creación del archivo temporal o cuando ese archivo ya existe.
 - Envuelve el almacenamiento solo en las solicitudes PUT y MOVE. En una carga por fragmentos, los PUT de los fragmentos (en `/dav/uploads/<usuario>/<carga>/<fragmento>`) siguen la preparación de Nextcloud, y el MOVE que ensambla el archivo completo mantiene la protección.
 - En una solicitud WebDAV autenticada, antes de que DAV resuelva la ruta, lista la carpeta del usuario con la interfaz nativa de archivos cuando falta la carpeta de primer nivel de la ruta o del destino de un MOVE; ese listado crea las carpetas superiores de las carpetas de equipo anidadas.
 - Deja a Nextcloud las demás comprobaciones de permisos: la creación en carpetas y archivos comunes, y el permiso de actualización del archivo de destino.
@@ -50,23 +50,23 @@ sudo -u www-data php "$nc/occ" app:enable files_upload_guard
 
 ## Inicio rápido de desarrollo
 
-1. Clonar el repositorio: `git clone https://github.com/APS-Conecta/files-upload-guard.git`.
-2. Entrar en el clon: `cd files-upload-guard`.
-3. Leer la imagen de Nextcloud 34.0.5 que fija CI: `img=$(grep -o 'ghcr.io/aps-conecta/aio-nextcloud@sha256:[0-9a-f]*' .github/workflows/ci.yml)`.
-4. Comprobar la sintaxis de PHP y ejecutar las comprobaciones del envoltorio de almacenamiento en esa imagen, sin red: `docker run --rm --network none --read-only --tmpfs /tmp --entrypoint bash --env NEXTCLOUD_ROOT=/usr/src/nextcloud --volume "$PWD:/app:ro" --workdir /app "$img" -euo pipefail -c 'find lib tests -name "*.php" -print0 | xargs -0 -n 1 php -l; php tests/staging.php'`.
+1. Clona el repositorio: `git clone https://github.com/APS-Conecta/files-upload-guard.git`.
+2. Entra en el clon: `cd files-upload-guard`.
+3. Lee la imagen de Nextcloud 34.0.5 que fija CI: `img=$(grep -o 'ghcr.io/aps-conecta/aio-nextcloud@sha256:[0-9a-f]*' .github/workflows/ci.yml)`.
+4. Comprueba la sintaxis de PHP y ejecuta las comprobaciones del envoltorio de almacenamiento en esa imagen, sin red: `docker run --rm --network none --read-only --tmpfs /tmp --entrypoint bash --env NEXTCLOUD_ROOT=/usr/src/nextcloud --volume "$PWD:/app:ro" --workdir /app "$img" -euo pipefail -c 'find lib tests -name "*.php" -print0 | xargs -0 -n 1 php -l; php tests/staging.php'`.
 
 ## Publicación de versiones
 
-1. Fijar la versión nueva, por ejemplo `0.1.3`, en `appinfo/info.xml`: `sed -i 's|<version>[^<]*</version>|<version>0.1.3</version>|' appinfo/info.xml`.
-2. Fusionar el cambio en `main` por pull request.
-3. Crear y subir la etiqueta:
+1. Fija la versión nueva, por ejemplo `0.1.3`, en `appinfo/info.xml`: `sed -i 's|<version>[^<]*</version>|<version>0.1.3</version>|' appinfo/info.xml`.
+2. Fusiona el cambio en `main` por pull request.
+3. Crea y sube la etiqueta:
 
    ```bash
    git tag v0.1.3
    git push origin v0.1.3
    ```
 
-4. Esperar el flujo compartido que llama `.github/workflows/release.yml`: comprueba que la etiqueta sea `v` más la versión de `info.xml`, firma `SHA256SUMS` en el entorno `release` y publica `files_upload_guard.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
+4. Espera el flujo compartido que llama `.github/workflows/release.yml`: comprueba que la etiqueta sea `v` más la versión de `info.xml`, firma `SHA256SUMS` en el entorno `release` y publica `files_upload_guard.tar.gz`, `info.xml`, `SHA256SUMS` y `SHA256SUMS.minisig`.
 
 ## Documentación
 

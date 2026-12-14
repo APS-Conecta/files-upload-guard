@@ -33,7 +33,7 @@ final class StagingGuard extends Wrapper {
         }
         if ($this->storage->file_exists($path) || !$this->storage->isCreatable($parent)) {
             throw new NotPermittedException($this->l10n->t(
-                'No se pudo preparar la carga. Contacte a la administración.'
+                'No se pudo preparar la carga. Contacta a la administración.'
             ));
         }
 
