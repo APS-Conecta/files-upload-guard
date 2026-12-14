@@ -23,4 +23,4 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 
 ## This repo
 
-- Gate: every job of `.github/workflows/ci.yml`, `.github/workflows/release.yml` and `.github/workflows/aps-agent-rules.yml`; their steps are the commands.
+- Gate: the jobs a pull request runs in `.github/workflows/ci.yml`, `.github/workflows/release.yml` and `.github/workflows/aps-agent-rules.yml`; a job that calls a reusable workflow (`uses:`) runs that workflow's steps at its pinned commit, with the inputs under `with:`.
