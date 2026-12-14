@@ -19,6 +19,7 @@ Protección de cargas para Nextcloud 34: conserva el archivo anterior cuando una
 ```text
 .github/    flujos de CI y de publicación de versiones
 appinfo/    manifiesto de la aplicación (info.xml)
+docs/       guías para agentes (docs/agents/), en inglés, generadas desde APS-Conecta/.github
 lib/        servidor en PHP: registro de los listeners, preparación de las carpetas superiores y envoltorio de almacenamiento
 tests/      comprobaciones del envoltorio de almacenamiento contra Nextcloud 34
 ```
