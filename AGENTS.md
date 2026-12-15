@@ -8,7 +8,7 @@ These shared rules are written once in APS-Conecta/.github. The rules of this re
 
 - Language: code, identifiers, comments, tests, commits, PRs and issues are English. Text a person reads is Spanish (es-CL) in «tú». Domain terms keep the spelling `CONTEXT.md` gives them.
 - Names: a shipped table, column, route, operation id or API field is never renamed; anything else is renamed only in code the change already touches.
-- Change: the smallest change that fixes the root cause. DRY, KISS, YAGNI, SOLID.
+- Change: the biggest change that fixes the root cause. DRY, KISS, YAGNI, SOLID.
 - Gate: before a PR, run what CI runs (the "This repo" section lists the commands). A step not run is named in the PR, never reported as passed. Never weaken a gate; fix the input.
 - Never hand-edit lockfiles, generated files, or dependency lists outside a ticket that names the dependency.
 - One ticket per PR, holding every change its description claims; under 50 lines of hand-written source (generated output, upstream syncs and text-only rewrites excluded). A text-only rewrite changes only text a person reads (strings, prose and the tests that assert that text), never logic, names or structure.
