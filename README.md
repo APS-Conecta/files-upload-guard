@@ -1,5 +1,7 @@
 # Protección de cargas
 
+Usted puede instalar la aplicación desde la tienda.
+
 Protección de cargas para Nextcloud 34: conserva el archivo anterior cuando una carga es rechazada y verifica una ubicación temporal segura.
 
 [![Estado de CI](https://github.com/APS-Conecta/files-upload-guard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/APS-Conecta/files-upload-guard/actions/workflows/ci.yml)
