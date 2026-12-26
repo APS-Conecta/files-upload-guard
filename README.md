@@ -17,11 +17,12 @@ Protección de cargas para Nextcloud 34: conserva el archivo anterior cuando una
 ## Estructura
 
 ```text
-.github/    flujos de CI y de publicación de versiones
-appinfo/    manifiesto de la aplicación (info.xml)
-docs/       guías para agentes (docs/agents/), en inglés, generadas desde APS-Conecta/.github
-lib/        servidor en PHP: registro de los listeners, preparación de las carpetas superiores y envoltorio de almacenamiento
-tests/      comprobaciones del envoltorio de almacenamiento contra Nextcloud 34
+.github/      flujos de CI y de publicación de versiones
+appinfo/      manifiesto de la aplicación (info.xml)
+docs/         guías para agentes (docs/agents/), en inglés, generadas desde APS-Conecta/.github
+lib/          servidor en PHP: registro de los listeners, preparación de las carpetas superiores y envoltorio de almacenamiento
+tests/        comprobaciones del envoltorio de almacenamiento contra Nextcloud 34
+NOVEDADES.md  novedades de cada versión, en español
 ```
 
 ## Requisitos
@@ -58,7 +59,7 @@ sudo -u www-data php "$nc/occ" app:enable files_upload_guard
 ## Publicación de versiones
 
 1. Fija la versión nueva, por ejemplo `0.1.3`, en `appinfo/info.xml`: `sed -i 's|<version>[^<]*</version>|<version>0.1.3</version>|' appinfo/info.xml`.
-2. Fusiona el cambio en `main` por pull request.
+2. Escribe en `NOVEDADES.md` la sección `## 0.1.3 - AAAA-MM-DD` con lo que nota una persona (sin ella, `release.yml` falla), y fusiona el cambio en `main` por pull request.
 3. Crea y sube la etiqueta:
 
    ```bash

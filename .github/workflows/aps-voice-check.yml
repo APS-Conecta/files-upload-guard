@@ -12,4 +12,4 @@ jobs:
     permissions:
       contents: read
     with:
-      paths: appinfo/info.xml lib README.md tests
+      paths: appinfo/info.xml lib NOVEDADES.md README.md tests
